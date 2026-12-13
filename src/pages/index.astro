@@ -1,0 +1,115 @@
+---
+import Audiences from '../components/Audiences.astro';
+import Button from '../components/Button.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Faq from '../components/Faq.astro';
+import Gallery from '../components/Gallery.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Photo from '../components/Photo.astro';
+import ProgrammeGrid from '../components/ProgrammeGrid.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import { brand } from '../config';
+import Base from '../layouts/Base.astro';
+import { getProgrammes } from '../lib/programmes';
+
+const programmes = await getProgrammes();
+const youngest = Math.min(...programmes.map((p) => p.data.ages.min));
+const oldest = Math.max(...programmes.map((p) => p.data.ages.max));
+const smallestGroup = Math.min(...programmes.map((p) => p.data.minGroup));
+const heroAlt = 'Kids around a table drawing puzzle shapes with 3D pens';
+
+// Placeholders until photos of real creations are ready. Update each alt to describe its photo.
+const creations = [1, 2, 3, 4, 5, 6].map((n) => ({
+  src: `home/made-by-kids-${n}.jpg`,
+  alt: 'Something a child made at a workshop',
+}));
+
+const faq = [
+  {
+    q: 'Who can book?',
+    a: 'Schools, community centres, companies and parents planning a party. Our workshops are for groups rather than single sign-ups.',
+  },
+  { q: 'How many kids do we need?', a: `At least ${smallestGroup}. Each programme page shows its own minimum.` },
+  { q: 'What ages are the workshops for?', a: `Kids aged ${youngest}–${oldest}.` },
+  { q: 'Do we need to buy any materials?', a: 'No. We bring all the materials.' },
+  {
+    q: 'How much does it cost?',
+    a: "Send an enquiry with your dates and group size to ask for a price. You can't pay or book on this website.",
+  },
+  { q: 'Where in Singapore do you go?', a: 'TODO: confirm the areas and types of venue covered' },
+];
+---
+
+<Base
+  title={`${brand.name} | Hands-on STEM workshops for kids in Singapore`}
+  description={`Hands-on STEM workshops in Singapore for groups of ${smallestGroup} or more kids aged ${youngest}–${oldest}. For schools, community centres, corporate events and parties.`}
+  image="home/hero.jpg"
+  imageAlt={heroAlt}
+  jsonLd={{ '@type': 'Organization', name: brand.name, slogan: brand.tagline, areaServed: 'Singapore' }}
+>
+  <section class="wrap grid items-center gap-9 pt-9 pb-14 md:pt-14 md:pb-20 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+    <div>
+      <h1>We bring the workshop. Your kids get building.</h1>
+      <p class="mt-5 max-w-[34rem] text-xl leading-normal">
+        Hands-on STEM workshops in Singapore for groups of {smallestGroup} or more, ages {youngest}–{oldest}.
+      </p>
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+        <Button href="/programmes">Browse programmes</Button>
+        <Button href="/enquire" variant="outline">Book for your group</Button>
+      </div>
+    </div>
+    <Photo
+      src="home/hero.jpg"
+      alt={heroAlt}
+      width={1600}
+      height={1200}
+      sizes="(min-width: 1024px) 38rem, 92vw"
+      priority
+      class="rounded-[2rem] md:rounded-[3rem]"
+    />
+  </section>
+
+  <section class="section bg-mist" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title" class="mb-9 md:mb-12">How it works</h2>
+      <HowItWorks />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="programmes-title">
+    <div class="wrap">
+      <h2 id="programmes-title" class="mb-8">Pick a programme</h2>
+      <ProgrammeGrid programmes={programmes} />
+    </div>
+  </section>
+
+  <section class="section pt-0!" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <h2 id="gallery-title" class="mb-8">Made by kids</h2>
+      <Gallery photos={creations} />
+    </div>
+  </section>
+
+  <TrustStrip />
+
+  <section class="section pt-0!" aria-labelledby="who-title">
+    <div class="wrap">
+      <h2 id="who-title" class="mb-8">Who it's for</h2>
+      <Audiences />
+    </div>
+  </section>
+
+  <section class="section pt-0!" aria-labelledby="faq-title">
+    <div class="wrap grid gap-8 lg:grid-cols-[20rem_1fr]">
+      <h2 id="faq-title">Common questions</h2>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <section id="enquire" class="section bg-mist" aria-labelledby="enquire-title">
+    <div class="wrap">
+      <h2 id="enquire-title" class="mb-8">Tell us about your group</h2>
+      <EnquiryForm />
+    </div>
+  </section>
+</Base>

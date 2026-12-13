@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+type Props = HTMLAttributes<'a'> & { variant?: 'solid' | 'outline' };
+const { variant = 'solid', class: className, ...rest } = Astro.props;
+---
+
+<a
+  class:list={[
+    'inline-flex min-h-12 items-center justify-center rounded-full border-2 px-6 py-2 text-center font-display text-lg leading-tight font-bold transition-colors',
+    variant === 'solid'
+      ? 'border-accent bg-accent text-on-accent hover:border-ink hover:bg-ink hover:text-white'
+      : 'border-ink bg-white text-ink hover:bg-ink hover:text-white',
+    className,
+  ]}
+  {...rest}><slot /></a>

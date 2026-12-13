@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import { findImage } from '../lib/images';
+
+interface Props {
+  /** Path inside src/images/, e.g. "little-architects/hero.jpg" */
+  src: string;
+  alt: string;
+  /** Recommended size. Also sets the crop, so photos of other sizes still fit. */
+  width: number;
+  height: number;
+  sizes: string;
+  /** Set for images visible on load; everything else is lazy-loaded. */
+  priority?: boolean;
+  class?: string;
+}
+const { src, alt, width, height, sizes, priority = false, class: className } = Astro.props;
+const image = findImage(src);
+const widths = [320, 480, 640, 800, 1200, 1600].filter((w) => w <= Math.min(width, image?.width ?? width));
+---
+
+{
+  image ? (
+    <Image
+      src={image}
+      alt={alt}
+      widths={widths.length ? widths : [image.width]}
+      sizes={sizes}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : 'auto'}
+      class:list={['w-full object-cover', className]}
+      style={`aspect-ratio:${width}/${height}`}
+    />
+  ) : (
+    <div
+      role="img"
+      aria-label={`${alt} (photo coming soon)`}
+      class:list={[
+        'flex w-full flex-col items-center justify-center overflow-hidden border-2 border-dashed border-accent-strong/40 bg-tint p-2 text-center text-xs leading-tight sm:text-sm text-ink',
+        className,
+      ]}
+      style={`aspect-ratio:${width}/${height}`}
+    >
+      <span class="font-bold">TODO: photo</span>
+      <span class="[overflow-wrap:anywhere]">src/images/{src}</span>
+      <span>
+        {width}×{height}
+      </span>
+    </div>
+  )
+}

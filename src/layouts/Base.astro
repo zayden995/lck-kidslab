@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import type { ComponentProps } from 'astro/types';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Seo from '../components/Seo.astro';
+type Props = ComponentProps<typeof Seo>;
+---
+
+<!doctype html>
+<html lang="en-SG">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <Font cssVariable="--font-baloo" preload />
+    <Font cssVariable="--font-atkinson" preload />
+    <Seo {...Astro.props} />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only z-50 rounded-full bg-ink px-5 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >Skip to content</a
+    >
+    <Header />
+    <main id="main" tabindex="-1" class="outline-none"><slot /></main>
+    <Footer />
+  </body>
+</html>

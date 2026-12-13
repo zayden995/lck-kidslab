@@ -1,0 +1,15 @@
+---
+/** Prints text as is, but makes anything starting with "TODO" impossible to miss. */
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+{
+  text.startsWith('TODO') ? (
+    <span class="box-decoration-clone rounded border-2 border-dashed border-ink/50 bg-white px-1.5 py-0.5 text-ink">{text}</span>
+  ) : (
+    text
+  )
+}

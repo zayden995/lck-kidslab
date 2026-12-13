@@ -1,0 +1,20 @@
+---
+import ProgrammeCard from './ProgrammeCard.astro';
+import { ageLabel, type Programme } from '../lib/programmes';
+interface Props {
+  programmes: Programme[];
+  /** Load the first cards' photos straight away when the grid opens the page. */
+  priority?: boolean;
+}
+const { programmes, priority = false } = Astro.props;
+---
+
+<ul class:list={['grid gap-6 md:grid-cols-2 md:gap-8', programmes.length > 2 && 'lg:grid-cols-3']} data-programme-grid>
+  {
+    programmes.map((p, i) => (
+      <li data-age={ageLabel(p)} data-theme={p.data.theme}>
+        <ProgrammeCard programme={p} priority={priority && i < 2} />
+      </li>
+    ))
+  }
+</ul>

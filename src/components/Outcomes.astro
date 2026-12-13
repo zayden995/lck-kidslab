@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import type { Programme } from '../lib/programmes';
+interface Props {
+  programme: Programme;
+}
+const { programme } = Astro.props;
+---
+
+<ul class="grid gap-5 sm:grid-cols-2">
+  {
+    programme.data.outcomes.map(({ icon, text }) => (
+      <li class="flex items-center gap-4">
+        <span class="grid size-14 shrink-0 place-items-center rounded-full bg-highlight text-ink">
+          <Icon name={icon} class="size-7" />
+        </span>
+        <span class="font-display text-xl leading-snug font-semibold">{text}</span>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,49 @@
+---
+import Logo from './Logo.astro';
+import Todo from './Todo.astro';
+import { brand, config } from '../config';
+import { getProgrammes, programmeUrl } from '../lib/programmes';
+const programmes = await getProgrammes();
+const link = 'inline-flex min-h-11 items-center hover:underline';
+---
+
+<footer class="border-t-2 border-line">
+  <div class="wrap grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div class="self-start">
+      <Logo class="w-48" />
+      <p class="mt-4">{brand.tagline}</p>
+    </div>
+    <nav aria-label="Footer">
+      <h2 class="text-xl">Programmes</h2>
+      <ul class="mt-1">
+        {
+          programmes.map((p) => (
+            <li>
+              <a class={link} href={programmeUrl(p)}>
+                {p.data.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div>
+      <h2 class="text-xl">Contact</h2>
+      <p class="mt-1"><a class={link} href="/enquire">Send an enquiry</a></p>
+      {
+        config.email.startsWith('TODO') ? (
+          <p class="py-2">
+            <Todo text={config.email} />
+          </p>
+        ) : (
+          <p>
+            <a class={link} href={`mailto:${config.email}`}>
+              {config.email}
+            </a>
+          </p>
+        )
+      }
+    </div>
+  </div>
+  <p class="wrap pb-8 text-base text-muted">© {new Date().getFullYear()} {brand.name}, Singapore</p>
+</footer>

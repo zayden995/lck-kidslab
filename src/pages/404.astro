@@ -1,0 +1,13 @@
+---
+import Button from '../components/Button.astro';
+import { brand } from '../config';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title={`Page not found | ${brand.name}`} description="This page doesn't exist." noindex>
+  <section class="wrap section">
+    <h1>This page doesn't exist</h1>
+    <p class="mt-4 mb-7 text-xl">The link may be mistyped. All our workshops are on the programmes page.</p>
+    <Button href="/programmes">Browse programmes</Button>
+  </section>
+</Base>

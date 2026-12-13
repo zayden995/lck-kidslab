@@ -1,0 +1,20 @@
+---
+/** Mobile-only button, shown until the visitor reaches the enquiry form (#enquire). */
+import Button from './Button.astro';
+---
+
+<div
+  data-sticky
+  class="fixed inset-x-0 bottom-0 z-20 border-t-2 border-line bg-white px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
+>
+  <Button href="#enquire" class="w-full">Enquire about this programme</Button>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-sticky]')!;
+  const target = document.querySelector('#enquire')!;
+  new IntersectionObserver(([entry]) => {
+    // Stays hidden past the form too, so it never covers the footer.
+    bar.hidden = entry.isIntersecting || entry.boundingClientRect.top < 0;
+  }).observe(target);
+</script>

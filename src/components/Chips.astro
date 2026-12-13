@@ -1,0 +1,23 @@
+---
+import { ageLabel, durationLabel, groupLabel, type Programme } from '../lib/programmes';
+interface Props {
+  programme: Programme;
+}
+const { programme } = Astro.props;
+const chips = [
+  { hiddenLabel: '', text: ageLabel(programme) },
+  { hiddenLabel: 'Duration: ', text: durationLabel(programme) },
+  { hiddenLabel: 'Group size: ', text: groupLabel(programme) },
+];
+---
+
+<ul class="flex flex-wrap gap-2">
+  {
+    chips.map(({ hiddenLabel, text }) => (
+      <li class="rounded-full bg-highlight px-3.5 py-1 leading-snug font-semibold whitespace-nowrap text-ink">
+        {hiddenLabel && <span class="sr-only">{hiddenLabel}</span>}
+        {text}
+      </li>
+    ))
+  }
+</ul>

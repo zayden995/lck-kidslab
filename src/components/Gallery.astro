@@ -1,0 +1,19 @@
+---
+import Photo from './Photo.astro';
+interface Props {
+  photos: { src: string; alt: string }[];
+}
+const { photos } = Astro.props;
+// Rows of three, with the first few photos at half width when that avoids a gap in the last row.
+const halves = photos.length % 3 === 2 ? 2 : photos.length % 3 === 1 && photos.length >= 4 ? 4 : 0;
+---
+
+<ul class="grid grid-cols-2 gap-3 md:grid-cols-6 md:gap-5">
+  {
+    photos.map(({ src, alt }, i) => (
+      <li class:list={[i < halves ? 'md:col-span-3' : 'md:col-span-2', photos.length % 2 === 1 && i === 0 && 'max-md:col-span-2']}>
+        <Photo src={src} alt={alt} width={1200} height={900} sizes={`(min-width: 768px) ${i < halves ? 35 : 23}rem, 92vw`} class="rounded-3xl" />
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,66 @@
+---
+/** Age and theme filters. Place before a ProgrammeGrid. Revealed by script, so no-JS visitors just see every card. */
+import { ageLabel, type Programme } from '../lib/programmes';
+interface Props {
+  programmes: Programme[];
+}
+const { programmes } = Astro.props;
+const unique = (values: string[]) => [...new Set(values)];
+const groups = [
+  { key: 'age', label: 'Age', values: unique(programmes.map(ageLabel)) },
+  { key: 'theme', label: 'Theme', values: unique(programmes.map((p) => p.data.theme)) },
+];
+---
+
+<div data-filters hidden class="mb-8 grid gap-4">
+  {
+    groups.map(({ key, label, values }) => (
+      <div role="group" aria-label={`Filter by ${label.toLowerCase()}`} class="flex flex-wrap items-center gap-2">
+        <span class="w-16 font-bold">{label}</span>
+        {['', ...values].map((value) => (
+          <button
+            type="button"
+            data-key={key}
+            data-value={value}
+            aria-pressed={value === '' ? 'true' : 'false'}
+            class="min-h-11 min-w-11 cursor-pointer rounded-full border-2 border-line bg-white px-4 font-semibold hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
+          >
+            {value || 'All'}
+          </button>
+        ))}
+      </div>
+    ))
+  }
+  <p aria-live="polite" data-filter-status class="text-muted"></p>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-filters]');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-programme-grid] > li')];
+  if (root) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('button')];
+    const status = root.querySelector('[data-filter-status]')!;
+    const active: Record<string, string> = {};
+
+    const apply = () => {
+      for (const card of cards) {
+        card.hidden = Object.entries(active).some(([key, value]) => value && card.dataset[key] !== value);
+      }
+      const shown = cards.filter((card) => !card.hidden).length;
+      status.textContent = shown
+        ? `Showing ${shown} of ${cards.length} programmes`
+        : 'No programmes match both filters. Choose "All" to see more.';
+    };
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const key = button.dataset.key!;
+        active[key] = button.dataset.value!;
+        for (const b of buttons) if (b.dataset.key === key) b.setAttribute('aria-pressed', String(b === button));
+        apply();
+      });
+    }
+    root.hidden = false;
+    apply();
+  }
+</script>

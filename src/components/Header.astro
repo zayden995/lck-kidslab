@@ -1,0 +1,22 @@
+---
+import Button from './Button.astro';
+import Logo from './Logo.astro';
+const onProgrammes = Astro.url.pathname.startsWith('/programmes');
+---
+
+<header class="sticky top-0 z-30 border-b-2 border-line bg-white">
+  <div class="wrap flex min-h-18 items-center justify-between gap-3">
+    <a href="/" class="flex min-h-11 min-w-11 items-center" aria-label="LCK Kids Lab home">
+      <Logo class="w-30 sm:w-36" />
+    </a>
+    <nav aria-label="Main" class="flex items-center gap-1 sm:gap-3">
+      <a
+        href="/programmes"
+        aria-current={onProgrammes ? 'page' : undefined}
+        class="inline-flex min-h-11 items-center px-2 font-bold max-[399px]:px-1 decoration-accent decoration-3 underline-offset-6 hover:underline aria-[current]:underline"
+        >Programmes</a
+      >
+      <Button href="/enquire" class="px-4! max-[399px]:px-3! sm:px-6!">Enquire</Button>
+    </nav>
+  </div>
+</header>

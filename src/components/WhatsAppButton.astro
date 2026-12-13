@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import { config } from '../config';
+import { whatsappNumber, whatsappUrl } from '../lib/whatsapp';
+interface Props {
+  programme?: string;
+}
+const { programme } = Astro.props;
+const look =
+  'inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full px-6 py-2 text-center font-display text-lg leading-tight font-bold';
+---
+
+{
+  whatsappNumber ? (
+    <a
+      href={whatsappUrl(whatsappNumber, programme)}
+      data-whatsapp={whatsappNumber}
+      target="_blank"
+      rel="noopener"
+      class:list={[look, 'bg-[#0b6b4f] text-white transition-colors hover:bg-ink']}
+    >
+      <Icon name="chat" /> Chat on WhatsApp
+    </a>
+  ) : (
+    <p class:list={[look, 'border-2 border-dashed border-ink/50 bg-white']}>
+      <Icon name="chat" /> {config.whatsappNumber}
+    </p>
+  )
+}

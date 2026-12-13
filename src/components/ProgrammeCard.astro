@@ -1,0 +1,38 @@
+---
+import Chips from './Chips.astro';
+import Photo from './Photo.astro';
+import { accentStyle, programmeUrl, type Programme } from '../lib/programmes';
+interface Props {
+  programme: Programme;
+  priority?: boolean;
+}
+const { programme, priority } = Astro.props;
+const { name, subtitle, tagline, hero, poster } = programme.data;
+const picture = poster ?? hero;
+---
+
+<article
+  style={accentStyle(programme)}
+  class="relative flex h-full flex-col rounded-[2rem] bg-tint p-3 has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-accent-strong"
+>
+  <Photo
+    src={`${programme.id}/${picture.file}`}
+    alt={picture.alt}
+    width={poster ? 1086 : 1600}
+    height={poster ? 1448 : 1000}
+    sizes="(min-width: 768px) 36rem, 92vw"
+    priority={priority}
+    class="rounded-[1.4rem]"
+  />
+  <div class="flex grow flex-col gap-4 p-3 pt-5 md:p-5">
+    <div>
+      <h3 class="text-3xl text-accent-strong">
+        {/* The ::after makes the whole card one tap target. */}
+        <a href={programmeUrl(programme)} class="outline-none after:absolute after:inset-0 after:rounded-[2rem]">{name}</a>
+      </h3>
+      <p class="font-display text-xl leading-snug font-semibold">{subtitle}</p>
+    </div>
+    <p>{tagline}</p>
+    <div class="mt-auto"><Chips programme={programme} /></div>
+  </div>
+</article>

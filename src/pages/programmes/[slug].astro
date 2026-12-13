@@ -1,0 +1,124 @@
+---
+import { render } from 'astro:content';
+import Button from '../../components/Button.astro';
+import Chips from '../../components/Chips.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+import Faq from '../../components/Faq.astro';
+import Gallery from '../../components/Gallery.astro';
+import Logistics from '../../components/Logistics.astro';
+import Outcomes from '../../components/Outcomes.astro';
+import Photo from '../../components/Photo.astro';
+import ProjectTiles from '../../components/ProjectTiles.astro';
+import StickyEnquire from '../../components/StickyEnquire.astro';
+import { brand } from '../../config';
+import Base from '../../layouts/Base.astro';
+import { accentStyle, fullName, getProgrammes, type Programme } from '../../lib/programmes';
+
+export async function getStaticPaths() {
+  const programmes = await getProgrammes();
+  return programmes.map((programme) => ({ params: { slug: programme.id }, props: { programme } }));
+}
+
+interface Props {
+  programme: Programme;
+}
+const { programme } = Astro.props;
+const { data } = programme;
+const { Content } = await render(programme);
+const hero = `${programme.id}/${data.hero.file}`;
+const { min, max } = data.durationHours;
+---
+
+<Base
+  title={`${fullName(programme)} | ${brand.name}`}
+  description={data.summary}
+  image={hero}
+  imageAlt={data.hero.alt}
+  jsonLd={{
+    '@type': 'Course',
+    name: fullName(programme),
+    description: data.summary,
+    typicalAgeRange: `${data.ages.min}-${data.ages.max}`,
+    // schema.org durations can't express a range, so "2–3 hours" is left to the page text.
+    ...(min === max && { timeRequired: `PT${min * 60}M` }),
+    teaches: data.outcomes.map((o) => o.text),
+    provider: { '@type': 'Organization', name: brand.name, url: Astro.site?.href },
+  }}
+>
+  <div style={accentStyle(programme)}>
+    <section class="bg-tint">
+      <div class="wrap grid items-center gap-8 pt-8 pb-12 md:py-16 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+        <div>
+          <h1>
+            <span class="block text-accent-strong">{data.name}</span>
+            <span class="mt-1 block text-[0.6em] leading-tight font-bold">{data.subtitle}</span>
+          </h1>
+          <p class="mt-4 mb-6 text-xl leading-normal">{data.tagline}</p>
+          <Chips programme={programme} />
+          <Button href="#enquire" class="mt-8 max-md:hidden">Enquire about this programme</Button>
+        </div>
+        <Photo
+          src={hero}
+          alt={data.hero.alt}
+          width={1600}
+          height={1000}
+          sizes="(min-width: 1024px) 38rem, 92vw"
+          priority
+          class="rounded-[2rem] md:rounded-[3rem]"
+        />
+      </div>
+    </section>
+
+    {
+      programme.body?.trim() && (
+        <section class="wrap pt-14 [&_p]:max-w-[65ch] [&_p+p]:mt-4">
+          <Content />
+        </section>
+      )
+    }
+
+    <section class="section wrap" aria-labelledby="make-title">
+      <h2 id="make-title" class="mb-8">What your kids will make</h2>
+      <ProjectTiles programme={programme} />
+    </section>
+
+    <section class="section wrap grid gap-8 pt-0! lg:grid-cols-[20rem_1fr]" aria-labelledby="outcomes-title">
+      <h2 id="outcomes-title">What they'll gain</h2>
+      <Outcomes programme={programme} />
+    </section>
+
+    {
+      data.gallery.length > 0 && (
+        <section class="section wrap pt-0!" aria-labelledby="gallery-title">
+          <h2 id="gallery-title" class="mb-8">
+            At the workshop
+          </h2>
+          <Gallery photos={data.gallery.map(({ file, alt }) => ({ src: `${programme.id}/${file}`, alt }))} />
+        </section>
+      )
+    }
+
+    <section class="section wrap grid gap-8 pt-0! lg:grid-cols-[20rem_1fr]" aria-labelledby="logistics-title">
+      <h2 id="logistics-title">Setting up</h2>
+      <Logistics programme={programme} />
+    </section>
+
+    {
+      data.faq.length > 0 && (
+        <section class="section wrap grid gap-8 pt-0! lg:grid-cols-[20rem_1fr]" aria-labelledby="faq-title">
+          <h2 id="faq-title">Common questions</h2>
+          <Faq items={data.faq} />
+        </section>
+      )
+    }
+
+    <section id="enquire" class="section bg-tint" aria-labelledby="enquire-title">
+      <div class="wrap">
+        <h2 id="enquire-title" class="mb-8">Enquire about {data.name}</h2>
+        <EnquiryForm programme={programme} />
+      </div>
+    </section>
+
+    <StickyEnquire />
+  </div>
+</Base>

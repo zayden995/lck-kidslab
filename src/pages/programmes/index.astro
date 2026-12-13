@@ -1,0 +1,26 @@
+---
+import ProgrammeFilters from '../../components/ProgrammeFilters.astro';
+import ProgrammeGrid from '../../components/ProgrammeGrid.astro';
+import { brand } from '../../config';
+import Base from '../../layouts/Base.astro';
+import { getProgrammes } from '../../lib/programmes';
+const programmes = await getProgrammes();
+const names = programmes.map((p) => p.data.name).join(', ');
+---
+
+<Base
+  title={`STEM workshop programmes for kids | ${brand.name}`}
+  description={`Browse hands-on STEM workshops for groups of kids in Singapore: ${names}.`}
+  image="home/hero.jpg"
+  imageAlt="Kids around a table drawing puzzle shapes with 3D pens"
+>
+  <section class="wrap pt-10 pb-16 md:pt-14 md:pb-24">
+    <h1>Programmes</h1>
+    <p class="mt-4 mb-9 max-w-[60ch] text-xl leading-normal">
+      Every workshop is hands-on, and we bring all the materials.
+    </p>
+    <h2 class="sr-only">All programmes</h2>
+    {programmes.length > 4 && <ProgrammeFilters programmes={programmes} />}
+    <ProgrammeGrid programmes={programmes} priority />
+  </section>
+</Base>

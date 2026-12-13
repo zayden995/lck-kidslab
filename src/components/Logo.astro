@@ -1,0 +1,18 @@
+---
+/** The logo without its tagline, which is too small to read at this size. Use on white only. */
+import { Image } from 'astro:assets';
+import logo from '../images/home/logo.png';
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<Image
+  src={logo}
+  alt="LCK Kids Lab"
+  width={480}
+  quality={90}
+  loading="eager"
+  class:list={['h-auto', className]}
+/>
