@@ -5,7 +5,7 @@
   --color-muted: #565a62;
   --color-line: #e9e4d8;
   --color-mist: #fff9eb;
-  --color-filament: #e8478b;
+  --color-brand: #fcb100; /* logo orange, fixed: programme colours never change it */
 }
 
 /* Inline, so these follow whichever --accent is set on the nearest programme section. */
@@ -81,42 +81,6 @@
   padding-block: 3.5rem;
   @media (width >= 48rem) {
     padding-block: 5.5rem;
-  }
-}
-
-/* The 3D-pen line: it extrudes as the section scrolls into view. */
-@layer components {
-  .filament {
-    overflow: visible;
-    fill: none;
-    stroke-linecap: round;
-  }
-  .filament path {
-    vector-effect: non-scaling-stroke;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .filament {
-        animation: extrude linear both;
-        animation-timeline: view();
-        animation-range: entry 60% cover 50%;
-      }
-      .filament-x {
-        --from: inset(-2rem 100% -2rem -2rem);
-      }
-      .filament-y {
-        --from: inset(-2rem -2rem 100% -2rem);
-      }
-    }
-  }
-}
-
-@keyframes extrude {
-  from {
-    clip-path: var(--from);
-  }
-  to {
-    clip-path: inset(-2rem);
   }
 }
 

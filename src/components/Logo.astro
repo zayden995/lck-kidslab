@@ -1,18 +1,18 @@
 ---
-/** The logo without its tagline, which is too small to read at this size. Use on white only. */
-import { Image } from 'astro:assets';
-import logo from '../images/home/logo.png';
+/** The full logo with its tagline. "dark" lettering goes on white; "white" lettering goes on photos and charcoal. */
+import dark from '../images/brand/logo-dark.svg?url';
+import white from '../images/brand/logo-white.svg?url';
 interface Props {
+  variant?: 'dark' | 'white';
   class?: string;
 }
-const { class: className } = Astro.props;
+const { variant = 'dark', class: className } = Astro.props;
 ---
 
-<Image
-  src={logo}
+<img
+  src={variant === 'white' ? white : dark}
   alt="LCK Kids Lab"
-  width={480}
-  quality={90}
-  loading="eager"
+  width="1634"
+  height="669"
   class:list={['h-auto', className]}
 />

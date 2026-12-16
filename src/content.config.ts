@@ -26,6 +26,8 @@ const programmes = defineCollection({
     ages: range,
     durationHours: range,
     minGroup: z.number().int().positive(),
+    /** Shown as written, e.g. "$NN per child". Anything starting with TODO shows as a dashed box. */
+    price: z.string(),
     /**
      * main: button fill. Buttons get white or charcoal text, whichever is readable.
      * text: headings and icons. Only needed when main is too light to read on white.
@@ -36,12 +38,13 @@ const programmes = defineCollection({
       .refine((a) => readable(a.main, '#ffffff') || readable(a.main, INK), 'main: neither white nor charcoal text is readable on it')
       .refine((a) => readable(a.text ?? a.main, '#ffffff'), 'Too light for text on white: add a darker accent.text')
       .refine((a) => readable(a.highlight, INK), 'highlight: too dark for charcoal text'),
-    /** The full flyer, shown uncropped on programme cards. Cards fall back to the hero photo without it. */
+    /** The full flyer, shown uncropped on the programme page. */
     poster: photo.optional(),
     hero: photo,
     projects: z.array(photo.extend({ title: z.string() })).min(1),
     outcomes: z.array(z.object({ icon: z.enum(iconNames), text: z.string() })).min(1),
-    gallery: z.array(photo),
+    /** Workshop photos. The first six show on the home page; the programme page shows them all. */
+    gallery: z.array(photo).min(1),
     logistics: z.object({ weBring: z.array(z.string()), venueProvides: z.array(z.string()) }),
     faq: z.array(z.object({ q: z.string(), a: z.string() })),
   }),

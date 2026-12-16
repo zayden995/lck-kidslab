@@ -1,33 +1,19 @@
 ---
-/** Partners and testimonials. Hidden unless config.showTrustStrip is true and there is something to show. */
+/** Partner names. Hidden unless config.showPartners is true and the list has names. */
 import { config } from '../config';
-const { showTrustStrip, partners, testimonials } = config;
+const { showPartners, partners } = config;
 ---
 
 {
-  showTrustStrip && partners.length + testimonials.length > 0 && (
-    <section class="section bg-mist mb-14 md:mb-22" aria-labelledby="trust-title">
+  showPartners && partners.length > 0 && (
+    <section class="section bg-mist" aria-labelledby="trust-title">
       <div class="wrap">
         <h2 id="trust-title">Groups we've worked with</h2>
-        {partners.length > 0 && (
-          <ul class="mt-6 flex flex-wrap gap-x-8 gap-y-3 font-display text-xl font-semibold">
-            {partners.map((name) => (
-              <li>{name}</li>
-            ))}
-          </ul>
-        )}
-        {testimonials.length > 0 && (
-          <div class="mt-8 grid gap-8 md:grid-cols-2">
-            {testimonials.map(({ quote, name, organisation }) => (
-              <figure>
-                <blockquote class="text-xl">“{quote}”</blockquote>
-                <figcaption class="mt-3 text-muted">
-                  {name}, {organisation}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        )}
+        <ul class="mt-6 flex flex-wrap gap-x-8 gap-y-3 font-display text-xl font-semibold">
+          {partners.map((name) => (
+            <li>{name}</li>
+          ))}
+        </ul>
       </div>
     </section>
   )

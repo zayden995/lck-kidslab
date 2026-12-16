@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# client source files (originals stay out of the repo; the site uses resized copies in src/images/)
+/LCK Kids Lab Logos/
+/LCK Tech Kids Lab Photos/
+/LCK Kids Lab homepage design.pdf

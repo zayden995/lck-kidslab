@@ -1,22 +1,55 @@
 ---
 import Button from './Button.astro';
 import Logo from './Logo.astro';
+interface Props {
+  /** Home page only: the header floats over the photo mosaic and turns white once the visitor scrolls. */
+  overlay?: boolean;
+}
+const { overlay = false } = Astro.props;
 const onProgrammes = Astro.url.pathname.startsWith('/programmes');
+const link =
+  'inline-flex min-h-11 items-center px-2 font-bold max-[399px]:px-1 decoration-3 underline-offset-6 hover:underline aria-[current]:underline';
 ---
 
-<header class="sticky top-0 z-30 border-b-2 border-line bg-white">
+<header
+  data-header
+  data-overlay={overlay ? '' : undefined}
+  class:list={[
+    'group/header top-0 z-30 w-full transition-[background-color,box-shadow] duration-200',
+    overlay
+      ? 'fixed text-white not-data-scrolled:[--accent-strong:#fff] data-scrolled:bg-white data-scrolled:text-ink data-scrolled:shadow-[0_2px_0_var(--color-line)]'
+      : 'sticky bg-white shadow-[0_2px_0_var(--color-line)]',
+  ]}
+>
   <div class="wrap flex min-h-18 items-center justify-between gap-3">
-    <a href="/" class="flex min-h-11 min-w-11 items-center" aria-label="LCK Kids Lab home">
-      <Logo class="w-30 sm:w-36" />
+    <a href="/" class="relative flex min-h-11 min-w-11 items-center" aria-label="LCK Tech Kids Lab home">
+      {
+        overlay ? (
+          <>
+            <Logo variant="white" class="w-28 sm:w-34 group-data-scrolled/header:invisible" />
+            <Logo class="invisible absolute left-0 w-28 sm:w-34 group-data-scrolled/header:visible" />
+          </>
+        ) : (
+          <Logo class="w-28 sm:w-34" />
+        )
+      }
     </a>
     <nav aria-label="Main" class="flex items-center gap-1 sm:gap-3">
-      <a
-        href="/programmes"
-        aria-current={onProgrammes ? 'page' : undefined}
-        class="inline-flex min-h-11 items-center px-2 font-bold max-[399px]:px-1 decoration-accent decoration-3 underline-offset-6 hover:underline aria-[current]:underline"
-        >Programmes</a
-      >
+      <a href="/programmes" aria-current={onProgrammes ? 'page' : undefined} class={link}>Programmes</a>
+      <a href="/#parents" class:list={[link, 'max-lg:hidden']}>What parents say</a>
+      <a href="/#questions" class:list={[link, 'max-lg:hidden']}>Questions</a>
       <Button href="/enquire" class="px-4! max-[399px]:px-3! sm:px-6!">Enquire</Button>
     </nav>
   </div>
 </header>
+
+{
+  overlay && (
+    <script>
+      const header = document.querySelector<HTMLElement>('[data-header][data-overlay]')!;
+      const update = () => header.toggleAttribute('data-scrolled', window.scrollY > 8);
+      addEventListener('scroll', update, { passive: true });
+      update();
+    </script>
+  )
+}

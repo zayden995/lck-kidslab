@@ -1,0 +1,27 @@
+---
+/** "What parents say". Quotes come from config.testimonials; TODO entries show as dashed boxes. */
+import Todo from './Todo.astro';
+import { config } from '../config';
+const tints = ['bg-[#ffe7ad]', 'bg-[#cdeedd]', 'bg-[#ffd9d4]'];
+---
+
+{
+  config.testimonials.length > 0 && (
+    <ul class="grid gap-5 md:grid-cols-3">
+      {config.testimonials.map(({ quote, by }, i) => (
+        <li>
+          <figure>
+            <blockquote class:list={['rounded-3xl p-6 text-lg', tints[i % tints.length]]}>
+              <p>
+                <Todo text={quote} />
+              </p>
+            </blockquote>
+            <figcaption class="mt-3 px-1">
+              <Todo text={by} />
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  )
+}

@@ -5,13 +5,13 @@ import { brand, config } from '../config';
 import { getProgrammes, programmeUrl } from '../lib/programmes';
 const programmes = await getProgrammes();
 const link = 'inline-flex min-h-11 items-center hover:underline';
+const tel = config.phone.replace(/[^\d+]/g, '');
 ---
 
-<footer class="border-t-2 border-line">
+<footer class="bg-ink text-white [--accent-strong:var(--accent)]">
   <div class="wrap grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr]">
     <div class="self-start">
-      <Logo class="w-48" />
-      <p class="mt-4">{brand.tagline}</p>
+      <Logo variant="white" class="w-52" />
     </div>
     <nav aria-label="Footer">
       <h2 class="text-xl">Programmes</h2>
@@ -29,21 +29,24 @@ const link = 'inline-flex min-h-11 items-center hover:underline';
     </nav>
     <div>
       <h2 class="text-xl">Contact</h2>
-      <p class="mt-1"><a class={link} href="/enquire">Send an enquiry</a></p>
-      {
-        config.email.startsWith('TODO') ? (
-          <p class="py-2">
-            <Todo text={config.email} />
-          </p>
-        ) : (
-          <p>
-            <a class={link} href={`mailto:${config.email}`}>
-              {config.email}
-            </a>
-          </p>
-        )
-      }
+      <ul class="mt-1">
+        <li><a class={link} href="/enquire">Send an enquiry</a></li>
+        <li><a class={link} href={`tel:${tel}`}>{config.phone}</a></li>
+        <li>
+          {
+            config.email.startsWith('TODO') ? (
+              <span class="text-ink">
+                <Todo text={config.email} />
+              </span>
+            ) : (
+              <a class={link} href={`mailto:${config.email}`}>
+                {config.email}
+              </a>
+            )
+          }
+        </li>
+      </ul>
     </div>
   </div>
-  <p class="wrap pb-8 text-base text-muted">© {new Date().getFullYear()} {brand.name}, Singapore</p>
+  <p class="wrap pb-8 text-base text-white/80">© {new Date().getFullYear()} {brand.name}, Singapore</p>
 </footer>

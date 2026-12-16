@@ -1,15 +1,16 @@
 /**
- * Site-wide settings. Every value starting with "TODO" still needs real data.
+ * Site-wide settings. Every value starting with "TODO" still needs real data and shows as a dashed box.
  * Nothing here is secret: it all ends up in the public website.
  */
 interface SiteConfig {
   siteUrl: string;
   form: { endpoint: string; accessKey: string };
+  phone: string;
   whatsappNumber: string;
   email: string;
-  showTrustStrip: boolean;
+  showPartners: boolean;
   partners: string[];
-  testimonials: { quote: string; name: string; organisation: string }[];
+  testimonials: { quote: string; by: string }[];
 }
 
 export const config: SiteConfig = {
@@ -24,14 +25,22 @@ export const config: SiteConfig = {
     accessKey: '',
   },
 
-  // Country code first, e.g. '65' followed by the 8-digit number. Spaces and + are fine.
-  whatsappNumber: 'TODO: WhatsApp number',
-  email: 'TODO: contact email',
+  // Shown as written. Calls go to the same number.
+  phone: '+65 8856 7338',
+  // Country code first. Spaces and + are fine. Assumed to be the same number as the phone: change it if not.
+  whatsappNumber: '+65 8856 7338',
+  email: 'contactus@lck.com.sg',
 
-  // Turn on only once the two lists below hold real, approved content.
-  showTrustStrip: false,
+  // "Groups we've worked with". Turn on only once the list holds real, approved names.
+  showPartners: false,
   partners: [],
-  testimonials: [],
+
+  // "What parents say". Replace each TODO with a real quote, used with the parent's permission.
+  testimonials: [
+    { quote: 'TODO: parent quote, e.g. what their child enjoyed', by: "TODO: parent's name, parent of [child's name]" },
+    { quote: 'TODO: parent quote, e.g. what their child learnt', by: "TODO: parent's name, parent of [child's name]" },
+    { quote: 'TODO: parent quote, e.g. why they came back', by: "TODO: parent's name, parent of [child's name]" },
+  ],
 };
 
 export const brand = {

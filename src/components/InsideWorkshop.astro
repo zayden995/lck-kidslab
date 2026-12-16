@@ -1,0 +1,51 @@
+---
+/** The orange "Inside a workshop" band: the logo's three words, beside two photos set like an open book. */
+import Photo from './Photo.astro';
+const points = [
+  { title: 'Learning', text: 'Kids get hands-on from the start, with an instructor to guide them.' },
+  { title: 'Creativity', text: "There's no single right answer, so what each child makes is their own." },
+  { title: 'Knowledge', text: 'They leave with a new skill they can keep using.' },
+];
+---
+
+<section class="section bg-brand text-ink [--accent-strong:var(--color-ink)]" aria-labelledby="inside-title">
+  <div class="wrap grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+    <div>
+      <h2 id="inside-title">Inside a workshop</h2>
+      <dl class="mt-6 grid gap-5">
+        {
+          points.map(({ title, text }) => (
+            <div>
+              <dt class="font-display text-2xl font-bold">{title}</dt>
+              <dd class="mt-1 max-w-[30rem]">{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[34rem] pb-7">
+      <div class="grid grid-cols-2 gap-1.5 [perspective:1400px]">
+        <Photo
+          src="little-architects/close-focus.jpg"
+          alt="A boy leaning in close to trace a shape with a 3D pen"
+          width={600}
+          height={750}
+          sizes="(min-width: 1024px) 17rem, 46vw"
+          class="origin-right rounded-l-md rounded-tl-[3rem] [transform:rotateY(14deg)]"
+        />
+        <Photo
+          src="little-engineers/circuit-smile.jpg"
+          alt="A girl smiling as she adds parts to her circuit board"
+          width={600}
+          height={750}
+          sizes="(min-width: 1024px) 17rem, 46vw"
+          class="origin-left rounded-r-md rounded-tr-[3rem] [transform:rotateY(-14deg)]"
+        />
+      </div>
+      <svg class="absolute inset-x-0 bottom-0 h-9 w-full text-white" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M1 4 Q 25 0 50 16 Q 75 0 99 4" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+      </svg>
+    </div>
+  </div>
+</section>

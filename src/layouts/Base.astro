@@ -5,7 +5,14 @@ import type { ComponentProps } from 'astro/types';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Seo from '../components/Seo.astro';
-type Props = ComponentProps<typeof Seo>;
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+type Props = ComponentProps<typeof Seo> & {
+  /** Home page only: the header floats over the hero photos. */
+  overlayHeader?: boolean;
+  /** Programme pages: names the programme in the WhatsApp message and lifts the button above the sticky bar. */
+  programme?: string;
+};
+const { overlayHeader = false, programme, ...seo } = Astro.props;
 ---
 
 <!doctype html>
@@ -17,7 +24,7 @@ type Props = ComponentProps<typeof Seo>;
     <link rel="apple-touch-icon" href="/favicon.png" />
     <Font cssVariable="--font-baloo" preload />
     <Font cssVariable="--font-atkinson" preload />
-    <Seo {...Astro.props} />
+    <Seo {...seo} />
   </head>
   <body>
     <a
@@ -25,8 +32,9 @@ type Props = ComponentProps<typeof Seo>;
       class="sr-only z-50 rounded-full bg-ink px-5 py-3 font-bold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
       >Skip to content</a
     >
-    <Header />
+    <Header overlay={overlayHeader} />
     <main id="main" tabindex="-1" class="outline-none"><slot /></main>
     <Footer />
+    <WhatsAppFloat programme={programme} raised={!!programme} />
   </body>
 </html>

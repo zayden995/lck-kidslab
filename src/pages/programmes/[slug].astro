@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Button from '../../components/Button.astro';
 import Chips from '../../components/Chips.astro';
+import Todo from '../../components/Todo.astro';
 import EnquiryForm from '../../components/EnquiryForm.astro';
 import Faq from '../../components/Faq.astro';
 import Gallery from '../../components/Gallery.astro';
@@ -34,6 +35,7 @@ const { min, max } = data.durationHours;
   description={data.summary}
   image={hero}
   imageAlt={data.hero.alt}
+  programme={fullName(programme)}
   jsonLd={{
     '@type': 'Course',
     name: fullName(programme),
@@ -55,7 +57,8 @@ const { min, max } = data.durationHours;
           </h1>
           <p class="mt-4 mb-6 text-xl leading-normal">{data.tagline}</p>
           <Chips programme={programme} />
-          <Button href="#enquire" class="mt-8 max-md:hidden">Enquire about this programme</Button>
+          <p class="mt-5 font-display text-2xl font-bold"><Todo text={data.price} /></p>
+          <Button href="#enquire" class="mt-6 max-md:hidden">Ask about dates</Button>
         </div>
         <Photo
           src={hero}
@@ -112,10 +115,28 @@ const { min, max } = data.durationHours;
       )
     }
 
-    <section id="enquire" class="section bg-tint" aria-labelledby="enquire-title">
-      <div class="wrap">
-        <h2 id="enquire-title" class="mb-8">Enquire about {data.name}</h2>
-        <EnquiryForm programme={programme} />
+    {
+      data.poster && (
+        <section class="section wrap grid items-start gap-8 pt-0! lg:grid-cols-[20rem_1fr]" aria-labelledby="flyer-title">
+          <div>
+            <h2 id="flyer-title">The flyer</h2>
+            <p class="mt-3">Everything above, on one page to share with your group.</p>
+          </div>
+          <Photo
+            src={`${programme.id}/${data.poster.file}`}
+            alt={data.poster.alt}
+            width={1086}
+            height={1448}
+            sizes="(min-width: 1024px) 34rem, 92vw"
+            class="max-w-[34rem] rounded-3xl border-2 border-line"
+          />
+        </section>
+      )
+    }
+
+    <section id="enquire" class="section pt-0!" aria-labelledby="enquire-title">
+      <div class="wrap max-w-[56rem]!">
+        <EnquiryForm programme={programme} title={`Ask about dates for ${data.name}`} />
       </div>
     </section>
 

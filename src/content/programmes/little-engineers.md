@@ -8,6 +8,7 @@ order: 2
 ages: { min: 7, max: 12 }
 durationHours: { min: 2, max: 3 }
 minGroup: 15
+price: "TODO: price per child"
 accent:
   main: "#15753a" # green
   highlight: "#ffd23f" # yellow
@@ -17,8 +18,8 @@ poster:
   alt: "Little Engineers: Circuit Explorers flyer, with photos of kids building circuits and the six projects"
 
 hero:
-  file: hero.jpg
-  alt: Smiling children holding up small solar panels
+  file: circuit-pair.jpg
+  alt: Two kids smiling behind the circuit they built
 
 projects:
   - { title: Light It Up!, file: project-light.jpg, alt: A snap-together circuit with a glowing bulb }
@@ -36,9 +37,12 @@ outcomes:
   - { icon: leaf, text: Learn Sustainability & Green Energy }
 
 gallery:
-  - { file: gallery-1.jpg, alt: A child with a circuit that lights up }
-  - { file: gallery-2.jpg, alt: Two children building a circuit together }
-  - { file: gallery-3.jpg, alt: Hands connecting the parts of a snap-together circuit }
+  - { file: circuit-pair.jpg, alt: Two kids smiling behind the circuit they built }
+  - { file: building-together.jpg, alt: Three boys snapping circuit parts together }
+  - { file: circuit-smile.jpg, alt: A girl adding parts to her circuit board }
+  - { file: circuit-boards.jpg, alt: Two boys building circuits on clear boards }
+  - { file: outdoor-projects.jpg, alt: Kids outdoors holding up the small projects they built }
+  - { file: showing-projects.jpg, alt: Two kids showing what they made at the workshop }
 
 logistics:
   weBring:
