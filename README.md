@@ -62,13 +62,15 @@ Until `form.endpoint` is set, the form shows a notice and its button is disabled
 
 To link to the enquiry page with a programme already chosen, use `/enquire?programme=little-architects`.
 
-## Deploy to Cloudflare Pages
+## Deploy to Vercel
 
 1. Push the repository to GitHub.
-2. In Cloudflare, create a Pages project and connect the repository.
-3. Use build command `npm run build` and output directory `dist`. The Node version comes from `.nvmrc`.
-4. Add your domain, set `siteUrl` to match, and push again.
-5. Scan each flyer's QR code and check that it opens the right programme page.
+2. In Vercel, add a new project and import the repository. Vercel detects Astro: build command `npm run build`, output directory `dist`. Set the Node.js version to 22.x or newer in the project settings.
+3. `vercel.json` sets `cleanUrls` and `trailingSlash: false`, so `/programmes/little-architects` loads without `.html` and without a redirect. Keep both settings: the flyer QR codes rely on them.
+4. Every push to `main` deploys again. Add your domain, set `siteUrl` in `src/config.ts` to match, and push again.
+5. Open `/programmes/little-architects` and `/programmes/little-engineers`, then scan each flyer's QR code and check that it opens the right programme page.
+
+Vercel's free Hobby plan is for non-commercial use only. A client's business site needs the Pro plan.
 
 ## TODO before launch
 

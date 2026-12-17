@@ -27,3 +27,6 @@ pnpm-debug.log*
 /LCK Kids Lab Logos/
 /LCK Tech Kids Lab Photos/
 /LCK Kids Lab homepage design.pdf
+
+# Vercel CLI
+.vercel

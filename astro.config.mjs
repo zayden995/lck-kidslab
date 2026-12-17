@@ -7,8 +7,8 @@ import { config } from './src/config.ts';
 export default defineConfig({
   site: config.siteUrl,
   server: { port: 4323 }, // Dev and preview. Each local project has its own port.
-  // Pages are built as /programmes/little-architects.html, which Cloudflare Pages
-  // serves at /programmes/little-architects with no redirect. Flyer QR codes rely on this.
+  // Pages are built as /programmes/little-architects.html, which Vercel serves at
+  // /programmes/little-architects with no redirect (cleanUrls in vercel.json). Flyer QR codes rely on this.
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [sitemap()],
