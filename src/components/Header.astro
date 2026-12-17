@@ -8,7 +8,7 @@ interface Props {
 const { overlay = false } = Astro.props;
 const onProgrammes = Astro.url.pathname.startsWith('/programmes');
 const link =
-  'inline-flex min-h-11 items-center px-2 font-bold max-[399px]:px-1 decoration-3 underline-offset-6 hover:underline aria-[current]:underline';
+  'inline-flex min-h-11 items-center px-2 font-bold max-[399px]:px-1 ';
 ---
 
 <header
@@ -35,9 +35,9 @@ const link =
       }
     </a>
     <nav aria-label="Main" class="flex items-center gap-1 sm:gap-3">
-      <a href="/programmes" aria-current={onProgrammes ? 'page' : undefined} class={link}>Programmes</a>
-      <a href="/#parents" class:list={[link, 'max-lg:hidden']}>What parents say</a>
-      <a href="/#questions" class:list={[link, 'max-lg:hidden']}>Questions</a>
+      <a href="/programmes" aria-current={onProgrammes ? 'page' : undefined} class={link}><span class="slide-underline">Programmes</span></a>
+      <a href="/#parents" class:list={[link, 'max-lg:hidden']}><span class="slide-underline">What parents say</span></a>
+      <a href="/#questions" class:list={[link, 'max-lg:hidden']}><span class="slide-underline">Questions</span></a>
       <Button href="/enquire" class="px-4! max-[399px]:px-3! sm:px-6!">Enquire</Button>
     </nav>
   </div>

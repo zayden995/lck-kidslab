@@ -10,7 +10,7 @@ const { items } = Astro.props;
 <div class="grid gap-3">
   {
     items.map(({ q, a }) => (
-      <details class="group rounded-2xl bg-[#f4f2ee] px-5">
+      <details class="faq-item group rounded-2xl bg-[#f4f2ee] px-5">
         <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 font-display text-lg leading-snug font-semibold [&::-webkit-details-marker]:hidden">
           {q}
           <Icon name="chevron" class="size-6 shrink-0 text-accent-strong transition-transform group-open:rotate-180" />

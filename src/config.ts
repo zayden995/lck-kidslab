@@ -29,7 +29,7 @@ export const config: SiteConfig = {
   phone: '+65 8856 7338',
   // Country code first. Spaces and + are fine. Assumed to be the same number as the phone: change it if not.
   whatsappNumber: '+65 8856 7338',
-  email: 'contactus@lck.com.sg',
+  email: 'hello@lck.com.sg',
 
   // "Groups we've worked with". Turn on only once the list holds real, approved names.
   showPartners: false,

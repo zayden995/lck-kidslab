@@ -1,5 +1,9 @@
 ---
-/** Round WhatsApp button fixed to the bottom right of every page. Hidden until a valid number is set in src/config.ts. */
+/**
+ * Round WhatsApp button fixed to the bottom right of every page. Hidden until a valid number is set in src/config.ts.
+ * Grows into a "Contact us" pill on hover or keyboard focus, and once per visit on its own after a few seconds,
+ * so phone visitors (no hover) also learn what it is.
+ */
 import Icon from './Icon.astro';
 import { whatsappNumber, whatsappUrl } from '../lib/whatsapp';
 interface Props {
@@ -18,14 +22,31 @@ const { programme, raised = false } = Astro.props;
       data-whatsapp-float={whatsappNumber}
       target="_blank"
       rel="noopener"
-      aria-label="Chat with us on WhatsApp"
-      title="Chat with us on WhatsApp"
+      aria-label="Contact us on WhatsApp"
       class:list={[
-        'fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-20 flex size-14 items-center justify-center rounded-full bg-[#0b6b4f] text-white shadow-[0_4px_14px_rgb(0_0_0/0.25)] ring-2 ring-white transition-colors hover:bg-ink md:right-6 md:bottom-6',
+        'group/wa fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-20 flex h-14 items-center rounded-full bg-[#0b6b4f] px-3.5 text-white shadow-[0_4px_14px_rgb(0_0_0/0.25)] ring-2 ring-white transition-colors hover:bg-ink md:right-6 md:bottom-6',
         raised && 'max-md:bottom-[calc(5.5rem+env(safe-area-inset-bottom))]',
       ]}
     >
       <Icon name="chat" class="size-7" />
+      <span
+        aria-hidden="true"
+        class="max-w-0 overflow-hidden font-display text-lg font-bold whitespace-nowrap transition-[max-width,margin] duration-300 ease-out group-hover/wa:ml-2 group-hover/wa:max-w-32 group-focus-visible/wa:ml-2 group-focus-visible/wa:max-w-32 group-data-peek/wa:ml-2 group-data-peek/wa:max-w-32 motion-reduce:transition-none"
+      >
+        Contact us
+      </span>
     </a>
   )
 }
+
+<script>
+  // Show the label once per visit, then shrink back to the round button.
+  const button = document.querySelector<HTMLElement>('[data-whatsapp-float]');
+  if (button && !sessionStorage.getItem('wa-peeked')) {
+    sessionStorage.setItem('wa-peeked', '1');
+    setTimeout(() => {
+      button.toggleAttribute('data-peek', true);
+      setTimeout(() => button.removeAttribute('data-peek'), 3500);
+    }, 2500);
+  }
+</script>

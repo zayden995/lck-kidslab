@@ -21,7 +21,7 @@ const shapes = ['rounded-t-full rounded-b-3xl', 'rounded-3xl', 'rounded-3xl roun
   style={accentStyle(programme)}
   class="grid gap-5 border-t-2 border-ink py-8 md:py-10 lg:grid-cols-[minmax(0,21rem)_1fr] lg:gap-10"
 >
-  <div class="flex flex-col items-start max-lg:order-2">
+  <div class="flex flex-col items-start max-lg:order-2" data-reveal>
     <p class="font-bold text-accent-strong">{data.subtitle}</p>
     <Heading class="mt-1 text-[2rem] md:text-4xl">
       <a href={programmeUrl(programme)} class="decoration-3 underline-offset-4 hover:underline">{data.name}</a>
@@ -46,10 +46,10 @@ const shapes = ['rounded-t-full rounded-b-3xl', 'rounded-3xl', 'rounded-3xl roun
     tabindex="0"
     class="-mx-5 overflow-x-auto px-5 pb-1 md:mx-0 md:overflow-visible md:px-0 md:pb-0 max-lg:order-1"
   >
-    <ul class="flex snap-x snap-mandatory gap-3 md:grid md:grid-cols-3 md:gap-4">
+    <ul data-reveal-children class="flex snap-x snap-mandatory gap-3 md:grid md:grid-cols-3 md:gap-4">
       {
         photos.map(({ file, alt }, i) => (
-          <li class="w-[42%] shrink-0 snap-start md:w-auto">
+          <li class:list={['group/photo w-[42%] shrink-0 snap-start overflow-hidden md:w-auto', shapes[i % shapes.length]]}>
             <Photo
               src={`${programme.id}/${file}`}
               alt={alt}
@@ -57,7 +57,7 @@ const shapes = ['rounded-t-full rounded-b-3xl', 'rounded-3xl', 'rounded-3xl roun
               height={800}
               sizes="(min-width: 1184px) 15rem, (min-width: 768px) 28vw, 42vw"
               priority={priority && i < 3}
-              class={shapes[i % shapes.length]}
+              class:list={[shapes[i % shapes.length], 'transition-transform duration-500 ease-out motion-safe:group-hover/photo:scale-105']}
             />
           </li>
         ))

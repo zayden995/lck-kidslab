@@ -11,8 +11,8 @@ const points = [
 <section class="section bg-brand text-ink [--accent-strong:var(--color-ink)]" aria-labelledby="inside-title">
   <div class="wrap grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
     <div>
-      <h2 id="inside-title">Inside a workshop</h2>
-      <dl class="mt-6 grid gap-5">
+      <h2 id="inside-title" data-reveal>Inside a workshop</h2>
+      <dl data-reveal-children class="mt-6 grid gap-5">
         {
           points.map(({ title, text }) => (
             <div>
@@ -24,7 +24,7 @@ const points = [
       </dl>
     </div>
 
-    <div class="relative mx-auto w-full max-w-[34rem] pb-7">
+    <div data-reveal class="relative mx-auto w-full max-w-[34rem] pb-7">
       <div class="grid grid-cols-2 gap-1.5 [perspective:1400px]">
         <Photo
           src="little-architects/close-focus.jpg"

@@ -80,12 +80,12 @@ const { min, max } = data.durationHours;
       )
     }
 
-    <section class="section wrap" aria-labelledby="make-title">
+    <section class="section wrap" aria-labelledby="make-title" data-reveal-children>
       <h2 id="make-title" class="mb-8">What your kids will make</h2>
       <ProjectTiles programme={programme} />
     </section>
 
-    <section class="section wrap grid gap-8 pt-0! lg:grid-cols-[20rem_1fr]" aria-labelledby="outcomes-title">
+    <section class="section wrap grid gap-8 pt-0! lg:grid-cols-[20rem_1fr]" aria-labelledby="outcomes-title" data-reveal-children>
       <h2 id="outcomes-title">What they'll gain</h2>
       <Outcomes programme={programme} />
     </section>
@@ -93,7 +93,7 @@ const { min, max } = data.durationHours;
     {
       data.gallery.length > 0 && (
         <section class="section wrap pt-0!" aria-labelledby="gallery-title">
-          <h2 id="gallery-title" class="mb-8">
+          <h2 id="gallery-title" class="mb-8" data-reveal>
             At the workshop
           </h2>
           <Gallery photos={data.gallery.map(({ file, alt }) => ({ src: `${programme.id}/${file}`, alt }))} />
@@ -101,14 +101,14 @@ const { min, max } = data.durationHours;
       )
     }
 
-    <section class="section wrap grid gap-8 pt-0! lg:grid-cols-[20rem_1fr]" aria-labelledby="logistics-title">
+    <section class="section wrap grid gap-8 pt-0! lg:grid-cols-[20rem_1fr]" aria-labelledby="logistics-title" data-reveal-children>
       <h2 id="logistics-title">Setting up</h2>
       <Logistics programme={programme} />
     </section>
 
     {
       data.faq.length > 0 && (
-        <section class="section wrap grid gap-8 pt-0! lg:grid-cols-[20rem_1fr]" aria-labelledby="faq-title">
+        <section class="section wrap grid gap-8 pt-0! lg:grid-cols-[20rem_1fr]" aria-labelledby="faq-title" data-reveal-children>
           <h2 id="faq-title">Common questions</h2>
           <Faq items={data.faq} />
         </section>
@@ -117,7 +117,7 @@ const { min, max } = data.durationHours;
 
     {
       data.poster && (
-        <section class="section wrap grid items-start gap-8 pt-0! lg:grid-cols-[20rem_1fr]" aria-labelledby="flyer-title">
+        <section class="section wrap grid items-start gap-8 pt-0! lg:grid-cols-[20rem_1fr]" aria-labelledby="flyer-title" data-reveal-children>
           <div>
             <h2 id="flyer-title">The flyer</h2>
             <p class="mt-3">Everything above, on one page to share with your group.</p>

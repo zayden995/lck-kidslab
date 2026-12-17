@@ -7,7 +7,7 @@ const tints = ['bg-[#ffe7ad]', 'bg-[#cdeedd]', 'bg-[#ffd9d4]'];
 
 {
   config.testimonials.length > 0 && (
-    <ul class="grid gap-5 md:grid-cols-3">
+    <ul data-reveal-children class="grid gap-5 md:grid-cols-3">
       {config.testimonials.map(({ quote, by }, i) => (
         <li>
           <figure>

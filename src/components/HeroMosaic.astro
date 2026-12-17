@@ -7,30 +7,49 @@ interface Props {
   photos: string[];
 }
 const { photos } = Astro.props;
+const headline = 'Kids learn best by doing';
+// Load-in order: photos fade in one after another, then the headline word by word, then the text and button.
+const words = headline.split(' ');
+const wordStart = 0.25;
+const wordStep = 0.08;
+const afterWords = wordStart + words.length * wordStep;
 ---
 
-<section class="relative isolate overflow-hidden bg-ink text-white">
+<section class="relative isolate overflow-hidden bg-black text-white">
   <ul class="grid grid-cols-3 md:grid-cols-6" aria-hidden="true">
     {
       photos.slice(0, 18).map((src, i) => (
-        <li class:list={[i >= 12 && 'max-md:hidden']}>
+        <li class:list={['enter-fade', i >= 12 && 'max-md:hidden']} style={`--d:${(i * 0.035).toFixed(3)}s`}>
           <Photo src={src} alt="" width={600} height={600} sizes="(min-width: 768px) 17vw, 34vw" priority class="h-full md:aspect-4/3!" />
         </li>
       ))
     }
   </ul>
-  <div class="absolute inset-x-0 top-0 h-36 bg-linear-to-b from-ink/80 to-transparent"></div>
-  <div class="absolute inset-0 bg-linear-to-t from-ink via-ink/75 via-45% to-transparent to-75%"></div>
+  <div class="absolute inset-x-0 top-0 h-28 bg-linear-to-b from-black/70 to-transparent"></div>
+  <div
+    class="absolute inset-0 bg-linear-to-t from-black from-15% via-black/75 via-55% to-transparent to-90% md:from-0% md:via-black/70 md:via-30% md:to-58%"
+  >
+  </div>
   <div class="absolute inset-x-0 bottom-0">
     <div class="wrap flex flex-col items-start gap-5 pb-8 md:flex-row md:items-end md:justify-between md:pb-12">
       <div>
-        <h1 class="text-white [text-shadow:0_2px_12px_rgb(0_0_0/0.35)]">Kids learn best by doing</h1>
-        <p class="mt-3 max-w-[34rem] text-lg leading-normal md:text-xl">
+        <h1 class="text-white [text-shadow:0_2px_12px_rgb(0_0_0/0.45)]" aria-label={headline}>
+          {
+            words.map((word, i) => (
+              <>
+                <span class="enter-rise inline-block" style={`--d:${(wordStart + i * wordStep).toFixed(2)}s`} aria-hidden="true">
+                  {word}
+                </span>{' '}
+              </>
+            ))
+          }
+        </h1>
+        <p class="enter-rise mt-3 max-w-[34rem] text-lg leading-normal md:text-xl" style={`--d:${afterWords.toFixed(2)}s`}>
           Hands-on 3D pen and circuit workshops for groups of kids in Singapore. We bring everything, and they make
           something real.
         </p>
       </div>
-      <Button href="#workshops" class="shrink-0">Find a workshop</Button>
+      <Button href="#workshops" class="enter-rise shrink-0" style={`--d:${(afterWords + 0.12).toFixed(2)}s`}>Find a workshop</Button>
     </div>
   </div>
 </section>
