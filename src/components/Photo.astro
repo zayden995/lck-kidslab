@@ -13,8 +13,10 @@ interface Props {
   /** Set for images visible on load; everything else is lazy-loaded. */
   priority?: boolean;
   class?: string;
+  /** Extra inline CSS, e.g. a clip-path. */
+  style?: string;
 }
-const { src, alt, width, height, sizes, priority = false, class: className } = Astro.props;
+const { src, alt, width, height, sizes, priority = false, class: className, style = '' } = Astro.props;
 const image = findImage(src);
 const widths = [320, 480, 640, 800, 1200, 1600].filter((w) => w <= Math.min(width, image?.width ?? width));
 ---
@@ -29,7 +31,7 @@ const widths = [320, 480, 640, 800, 1200, 1600].filter((w) => w <= Math.min(widt
       loading={priority ? 'eager' : 'lazy'}
       fetchpriority={priority ? 'high' : 'auto'}
       class:list={['w-full object-cover', className]}
-      style={`aspect-ratio:${width}/${height}`}
+      style={`aspect-ratio:${width}/${height};${style}`}
     />
   ) : (
     <div
@@ -39,7 +41,7 @@ const widths = [320, 480, 640, 800, 1200, 1600].filter((w) => w <= Math.min(widt
         'flex w-full flex-col items-center justify-center overflow-hidden border-2 border-dashed border-accent-strong/40 bg-tint p-2 text-center text-xs leading-tight sm:text-sm text-ink',
         className,
       ]}
-      style={`aspect-ratio:${width}/${height}`}
+      style={`aspect-ratio:${width}/${height};${style}`}
     >
       <span class="font-bold">TODO: photo</span>
       <span class="[overflow-wrap:anywhere]">src/images/{src}</span>

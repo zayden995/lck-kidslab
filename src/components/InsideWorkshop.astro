@@ -6,6 +6,27 @@ const points = [
   { title: 'Creativity', text: "There's no single right answer, so what each child makes is their own." },
   { title: 'Knowledge', text: 'They leave with a new skill they can keep using.' },
 ];
+
+// The white cover line under the photos is a curve in a 100×20 box, drawn 36px tall (see the <svg> below).
+// Each photo is cut to the same curve, so the pages sit in the cover: the bottom edge runs just above the line
+// and drops to the spine, and the top edge dips to the spine by the same amount, like an open book.
+const cover = { start: [1, 4], control: [25, 0], end: [50, 16] };
+const lineHeight = 36; // px, the svg's h-9
+const dip = (lineHeight / 20) * (cover.end[1] - cover.start[1]); // how far the line drops from the outer edge to the spine, in px
+const steps = 12;
+const edge = Array.from({ length: steps + 1 }, (_, i) => {
+  const t = i / steps;
+  const along = (k: 0 | 1) => (1 - t) ** 2 * cover.start[k] + 2 * (1 - t) * t * cover.control[k] + t ** 2 * cover.end[k];
+  const x = ((along(0) - cover.start[0]) / (cover.end[0] - cover.start[0])) * 100; // 0 = outer edge, 100 = spine
+  const lift = Math.max(0, dip - (lineHeight / 20) * (along(1) - cover.start[1])); // px above the spine's level
+  return { x, lift };
+});
+const pageClip = (side: 'left' | 'right') => {
+  const px = (x: number) => (side === 'left' ? x : 100 - x).toFixed(1) + '%';
+  const top = edge.map(({ x, lift }) => `${px(x)} ${(dip - lift).toFixed(1)}px`);
+  const bottom = [...edge].reverse().map(({ x, lift }) => `${px(x)} calc(100% - ${lift.toFixed(1)}px)`);
+  return `clip-path: polygon(${[...top, ...bottom].join(', ')})`;
+};
 ---
 
 <section class="section bg-brand text-ink [--accent-strong:var(--color-ink)]" aria-labelledby="inside-title">
@@ -24,15 +45,16 @@ const points = [
       </dl>
     </div>
 
-    <div data-reveal class="relative mx-auto w-full max-w-[34rem] pb-7">
-      <div class="grid grid-cols-2 gap-1.5 [perspective:1400px]">
+    <div data-reveal class="relative mx-auto w-full max-w-[34rem] pb-3.5">
+      <div class="grid grid-cols-2 gap-1.5">
         <Photo
           src="little-architects/close-focus.jpg"
           alt="A boy leaning in close to trace a shape with a 3D pen"
           width={600}
           height={750}
           sizes="(min-width: 1024px) 17rem, 46vw"
-          class="origin-right rounded-l-md rounded-tl-[3rem] [transform:rotateY(14deg)]"
+          class="rounded-l-md rounded-tl-[3rem]"
+          style={pageClip('left')}
         />
         <Photo
           src="little-engineers/circuit-smile.jpg"
@@ -40,7 +62,8 @@ const points = [
           width={600}
           height={750}
           sizes="(min-width: 1024px) 17rem, 46vw"
-          class="origin-left rounded-r-md rounded-tr-[3rem] [transform:rotateY(-14deg)]"
+          class="rounded-r-md rounded-tr-[3rem]"
+          style={pageClip('right')}
         />
       </div>
       <svg class="absolute inset-x-0 bottom-0 h-9 w-full text-white" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
