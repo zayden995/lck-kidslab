@@ -77,7 +77,7 @@ Vercel's free Hobby plan is for non-commercial use only. A client's business sit
 To find the text placeholders, search `src/` for `TODO`.
 
 **Settings (`src/config.ts`)**
-- [ ] Site URL (currently `https://example.com`)
+- [ ] Site URL: currently the Vercel address `https://lck-kidslab.vercel.app`; change it once there is a real domain
 - [ ] Form endpoint
 - [ ] Confirm the WhatsApp number is the same as the phone number (+65 8856 7338)
 - [ ] Three parent quotes for "What parents say" (placeholders show now)

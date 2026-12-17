@@ -15,7 +15,7 @@ interface SiteConfig {
 
 export const config: SiteConfig = {
   // TODO: site URL. Your real domain, no trailing slash. Used for the sitemap, canonical links and share previews.
-  siteUrl: 'https://example.com',
+  siteUrl: 'https://lck-kidslab.vercel.app',
 
   form: {
     // TODO: form endpoint, e.g. 'https://formspree.io/f/xxxxxxx' or 'https://api.web3forms.com/submit'.
